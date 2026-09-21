@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chapter 3 Interactive Review</title>
+  <style>
+    :root{--ink:#172033;--muted:#5c667a;--blue:#2156d9;--blue2:#eaf0ff;--green:#18794e;--greenbg:#e8f7ef;--red:#b42318;--redbg:#fff0ee;--gold:#a15c00;--card:#fff;--line:#d9dfeb;--bg:#f4f7fb;--shadow:0 12px 35px rgba(24,39,75,.10)}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit} button{cursor:pointer}.shell{max-width:900px;margin:auto;padding:28px 18px 60px}
+    header{background:linear-gradient(135deg,#173ea5,#2873ef);color:white;border-radius:22px;padding:30px;box-shadow:var(--shadow)}
+    header h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.08} header p{margin:0;max-width:650px;color:#e7edff}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px}.stat b{display:block;font-size:1.25rem}.stat span{font-size:.82rem;color:#e7edff}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab,.ghost,.primary{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff;color:var(--ink);font-weight:700}.tab[aria-selected="true"],.primary{background:var(--blue);border-color:var(--blue);color:#fff}.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f6bd42;outline-offset:3px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,34px);box-shadow:var(--shadow)}
+    .topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.eyebrow{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}.counter{color:var(--muted);font-weight:650}.bar{height:9px;background:#e9edf5;border-radius:20px;overflow:hidden;margin:14px 0 26px}.bar>div{height:100%;background:linear-gradient(90deg,#2156d9,#5b8cff);transition:width .25s}
+    h2{font-size:clamp(1.2rem,3vw,1.6rem);line-height:1.3;margin:0 0 20px}.options{display:grid;gap:11px}.option{width:100%;text-align:left;border:2px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;color:var(--ink)}.option:hover:not(:disabled){border-color:#8ca8f5;background:#f7f9ff}.letter{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:#eef2f8;font-weight:800}.option.correct{border-color:var(--green);background:var(--greenbg)}.option.wrong{border-color:var(--red);background:var(--redbg)}.option:disabled{cursor:default}.feedback{margin-top:18px;padding:14px 16px;border-radius:13px;font-weight:650}.feedback.good{background:var(--greenbg);color:var(--green)}.feedback.bad{background:var(--redbg);color:var(--red)}
+    .actions{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}.hidden{display:none!important}.answer-box{border:2px dashed #9aabd1;background:#f8faff;border-radius:14px;padding:16px;margin-top:14px}.answer-box b{display:block;color:var(--blue);margin-bottom:5px}.selfcheck{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.summary{text-align:center;padding:15px 0}.summary .score{font-size:3.6rem;font-weight:850;color:var(--blue);line-height:1}.summary p{color:var(--muted)}.summary-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.tip{margin:18px 2px 0;color:var(--muted);font-size:.9rem}.review-list{text-align:left;margin:24px 0 0;padding:0;list-style:none}.review-list li{padding:13px 0;border-top:1px solid var(--line)}.review-list b{color:var(--red)}
+    @media(max-width:560px){.shell{padding:12px 10px 35px}header{border-radius:15px;padding:22px}.panel{border-radius:15px}.stats{grid-template-columns:1fr}.actions>*{width:100%}.actions .counter{width:auto}.tab{flex:1}.topline{align-items:flex-start}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div class="eyebrow" style="color:#dce6ff">C# Review Activity</div>
+    <h1>Chapter 3 Interactive Review</h1>
+    <p>Practice variables, data types, calculations, exceptions, constants, and Windows Forms controls. Your work stays in this browser.</p>
+    <div class="stats" aria-label="Activity summary">
+      <div class="stat"><b>30</b><span>Multiple choice</span></div><div class="stat"><b>10</b><span>True or false</span></div><div class="stat"><b>12</b><span>Short answer</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Review sections">
+    <button class="tab" data-mode="mc" aria-selected="true">Multiple Choice</button>
+    <button class="tab" data-mode="tf" aria-selected="false">True or False</button>
+    <button class="tab" data-mode="short" aria-selected="false">Short Answer</button>
+  </nav>
+
+  <section class="panel" aria-live="polite">
+    <div id="quizView">
+      <div class="topline"><span id="kind" class="eyebrow"></span><span id="counter" class="counter"></span></div>
+      <div class="bar" aria-hidden="true"><div id="progress"></div></div>
+      <h2 id="question"></h2>
+      <div id="options" class="options"></div>
+      <div id="shortArea" class="hidden">
+        <button id="reveal" class="primary">Reveal answer</button>
+        <div id="answerBox" class="answer-box hidden"><b>Suggested answer</b><span id="answerText"></span>
+          <div class="selfcheck"><button class="ghost" data-self="0">Still learning</button><button class="primary" data-self="1">I got it</button></div>
+        </div>
+      </div>
+      <div id="feedback" class="feedback hidden" role="status"></div>
+      <div class="actions"><button id="restart" class="ghost">Start section over</button><button id="next" class="primary hidden">Next question</button></div>
+    </div>
+    <div id="summary" class="summary hidden"></div>
+  </section>
+  <p class="tip">Tip: Use Tab and Enter to complete the review with a keyboard. Refreshing the page starts a new session.</p>
+</main>
+<script>
+const mc=[
+['When the user types into a TextBox control, the text is stored in the control’s __________ property.',['Input','Text','String','Data'],1],
+['A __________ is a storage location in memory that is represented by a name.',['mnemonic','data type','namespace','variable'],3],
+['In C#, you must __________ a variable before you can use it to store data.',['cite','associate','declare','instance'],2],
+['A variable’s __________ indicates the type of data that the variable will hold.',['name','data type','scope','value'],1],
+['Fundamental types of data, such as strings, integers, and real numbers, are known as __________.',['primitive data types','fundamental variables','logical digits','literal data types'],0],
+['A __________ identifies a variable in the program code.',['binary number','variable name','unique global identifier','hexadecimal value'],1],
+['A common operation performed on strings is __________, or appending one string to the end of another string.',['addition','merging','concatenation','tying'],2],
+['A __________ belongs to the method in which it is declared, and only statements inside that method can access the variable.',['method variable','primitive variable','temporary variable','local variable'],3],
+['Programmers use the term __________ to describe the part of a program in which a variable may be accessed.',['range','scope','focus','field'],1],
+['A variable’s __________ is the time period during which the variable exists in memory while the program is executing.',['lifetime','run time','time to live','half life'],0],
+['One way to make sure that a variable has been assigned a value is to __________ the variable with a value when you declare it.',['concatenate','initialize','delimit','restrict'],1],
+['You can use a __________ to explicitly convert a value from one numeric data type to another, even if the conversion might result in a loss of data.',['transpose statement','cast operator','conversion operator','literal conversion'],1],
+['The process of dropping a number’s fractional part is called __________.',['shifting','twos complement','numeric rounding','truncation'],3],
+['A programmer’s tools for performing calculations are __________.',['math operators','numeric literals','local variables','parsed literals'],0],
+['A __________ performs a calculation and gives a value.',['numeric literal','math expression','machine instruction','programming statement'],1],
+['C# offers a special set of operators designed for changing a variable without typing its name twice. These are called __________.',['combined assignment operators','advanced math operators','variable modifiers','assignment sequencers'],0],
+['In computer science, the term __________ typically means to analyze a string of characters for some purpose.',['compile','compute','debug','parse'],3],
+['A(n) __________ is a piece of data that is passed into a method.',['variable','argument','string','literal'],1],
+['A(n) __________ is an unexpected error that occurs while a program is running and can halt the program if not handled.',['breakpoint','bug','syntax error','exception'],3],
+['The __________ indicates that you want a number formatted in a specific way when returned as a string by ToString.',['formatting string','insert method','data type','variable name'],0],
+['If an exception is thrown while debugging, Visual Studio enters a special mode known as __________.',['exception mode','break mode','debug mode','crash mode'],1],
+['Code that responds to exceptions and prevents an abrupt crash is called a(n) __________.',['exit strategy','fail safe','event handler','exception handler'],3],
+['A __________ is a name that represents a value that cannot be changed during program execution.',['named literal','named constant','variable signature','key term'],1],
+['A __________ is a variable declared inside a class but not inside any method.',['term','class variable','field','mnemonic'],2],
+['A(n) __________ specifies how a class member can be accessed by code outside the class.',['namespace','access modifier','scope delimiter','class directive'],1],
+['A __________ is a field that cannot be changed by any statement in the class.',['static field','class name','key field','constant field'],3],
+['The .NET Framework class containing methods for advanced mathematical operations is __________.',['Math','Calc','Trig','Linq'],0],
+['When a control has the __________, it receives the user’s keyboard input.',['text','tab order','focus','input allocator'],2],
+['The order in which controls receive focus is called the __________.',['order of operations','program flow','execution sequence','tab order'],3],
+['The __________ contains a numeric value indicating a control’s position in the tab order.',['IndexOf property','TabIndex property','ControlOrder property','TabOrder property'],1]
+];
+const tf=[
+['You can clear the contents of a TextBox control in the same way that you clear the contents of a Label control.',true],
+['In C#, you must declare a variable before you can use it to store data.',true],
+['If you declare a variable using the var keyword, you must provide an initialization value.',true],
+['Appending D or d to a numeric literal makes it a decimal literal.',false],
+['The order of operations dictates that division occurs before addition.',true],
+['All variables have a ToString method that can convert their value to a string.',true],
+['Passing "C" or "c" to ToString returns the number formatted as currency.',true],
+['When you declare a named constant, an initialization value is required.',true],
+['The compiler reports an error if code tries to change the value of a constant field.',true],
+['Forms and most controls have a Preferences property for changing the background color.',false]
+];
+const short=[
+['In the Toolbox, in which group is the TextBox tool located?','The Common Controls group'],
+['What two things does a variable declaration specify about a variable?','The variable’s name and its data type'],
+['Give an example of a programming statement that uses string concatenation.','Example: string message = "guten " + "tag";'],
+['What is the term used for a number that is written into a program’s code?','Numeric literal'],
+['Write a programming statement that assigns an integer literal to a variable.','Example: int value = 0;'],
+['What are the values on the right and left of an operator called?','Operands'],
+['Name the family of methods in the .NET Framework used to convert a string to any numeric data type.','Parse methods'],
+['What object is created in memory when an exception is thrown and contains data about that exception?','An exception object'],
+['What is the purpose of a try-catch statement?','To respond to exceptions when they are thrown and prevent the program from abruptly crashing'],
+['Which .NET class provides predefined named constants for pi and e?','The Math class'],
+['What function do you call to move the focus to a control?','The Focus method'],
+['What property allows you to change the color of a control’s text?','The ForeColor property']
+];
+let mode='mc',index=0,score=0,answered=false,missed=[],practiceSet=null;
+const $=id=>document.getElementById(id);
+function fullData(){return mode==='mc'?mc:mode==='tf'?tf:short}
+function data(){return practiceSet||fullData()}
+function label(){return mode==='mc'?'Multiple Choice':mode==='tf'?'True or False':'Short Answer'}
+function render(){const d=data(); if(index>=d.length)return finish(); answered=false;$('quizView').classList.remove('hidden');$('summary').classList.add('hidden');$('kind').textContent=label();$('counter').textContent=`${index+1} of ${d.length}`;$('progress').style.width=`${index/d.length*100}%`;$('question').textContent=d[index][0];$('feedback').className='feedback hidden';$('next').classList.add('hidden');$('options').innerHTML='';$('shortArea').classList.toggle('hidden',mode!=='short');$('answerBox').classList.add('hidden');$('reveal').classList.remove('hidden');
+ if(mode==='short'){$('answerText').textContent=d[index][1];return}
+ const opts=mode==='mc'?d[index][1]:['True','False'];opts.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.innerHTML=`<span class="letter">${mode==='mc'?'ABCD'[i]:i===0?'T':'F'}</span><span>${o}</span>`;b.onclick=()=>choose(i,b);$('options').appendChild(b)})}
+function choose(i,button){if(answered)return;answered=true;const d=data(),correct=mode==='mc'?d[index][2]:(d[index][1]?0:1);const buttons=[...document.querySelectorAll('.option')];buttons.forEach((b,n)=>{b.disabled=true;if(n===correct)b.classList.add('correct')});const ok=i===correct;if(!ok){button.classList.add('wrong');missed.push(index)}else score++;$('feedback').textContent=ok?'Correct. Nice work!':`Not quite. The correct answer is ${buttons[correct].innerText.slice(2).trim()}.`;$('feedback').className=`feedback ${ok?'good':'bad'}`;$('next').classList.remove('hidden')}
+function finish(){const d=data(),pct=Math.round(score/d.length*100);$('quizView').classList.add('hidden');$('summary').classList.remove('hidden');$('progress').style.width='100%';let note=mode==='short'?`${score} of ${d.length} answers marked “I got it.”`:pct>=90?'Excellent work. You are ready to move on.':pct>=70?'Good progress. Review the missed items once more.':'Keep practicing. A second attempt will help reinforce the terms.';let actions=`<button class="primary" onclick="reset()">Try section again</button>`;if(missed.length&&mode!=='short')actions+=`<button class="ghost" onclick="retryMissed()">Retry missed (${missed.length})</button>`;$('summary').innerHTML=`<div class="eyebrow">Section complete</div><div class="score">${mode==='short'?score+'/'+d.length:pct+'%'}</div><p>${note}</p><div class="summary-actions">${actions}</div>`}
+function reset(){practiceSet=null;index=0;score=0;missed=[];render()}
+function retryMissed(){const source=data();practiceSet=missed.map(i=>source[i]);index=0;score=0;missed=[];render()}
+$('next').onclick=()=>{index++;render()};$('restart').onclick=reset;$('reveal').onclick=()=>{$('answerBox').classList.remove('hidden');$('reveal').classList.add('hidden')};document.querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;if(+b.dataset.self)score++;else missed.push(index);$('next').classList.remove('hidden')});document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{mode=t.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));reset()});render();
+</script>
+</body>
+</html>
